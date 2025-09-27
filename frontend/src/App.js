@@ -556,7 +556,7 @@ const App = () => {
           <Route path="/players" element={<PlayerHub />} />
           <Route path="/sentiment" element={<SentimentDashboard />} />
           <Route path="/coach" element={<SkillsCoach />} />
-          <Route path="/commentary" element={<Commentary />} />
+          <Route path="/commentary" element={<FanCommentary />} />
           <Route path="/stocks" element={<PlayerStocks />} />
           <Route path="/history" element={<HistoryExplorer />} />
         </Routes>
