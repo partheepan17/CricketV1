@@ -280,27 +280,107 @@ async def post_fan_commentary(comment: Dict[str, Any]):
 # 6. Cricket Player Stock Market
 @app.get("/api/player-stocks")
 async def get_player_stocks():
+    players_data = [
+        {"id": "kohli", "name": "Virat Kohli", "price": 1850.75, "change": 2.5, "volume": 15420, "market_cap": "278M"},
+        {"id": "babar", "name": "Babar Azam", "price": 1720.50, "change": -1.2, "volume": 12350, "market_cap": "258M"},
+        {"id": "bumrah", "name": "Jasprit Bumrah", "price": 1680.25, "change": 4.1, "volume": 11200, "market_cap": "252M"},
+        {"id": "root", "name": "Joe Root", "price": 1590.00, "change": 1.8, "volume": 9800, "market_cap": "238M"},
+        {"id": "smith", "name": "Steve Smith", "price": 1520.30, "change": -0.9, "volume": 8900, "market_cap": "228M"},
+        {"id": "williamson", "name": "Kane Williamson", "price": 1480.60, "change": 3.2, "volume": 7600, "market_cap": "222M"}
+    ]
+    
+    # Generate price history for charts
+    for player in players_data:
+        player["price_history"] = []
+        base_price = player["price"]
+        for i in range(7):  # Last 7 days
+            variation = random.uniform(-0.1, 0.1)  # ±10% variation
+            price = base_price * (1 + variation)
+            player["price_history"].append({
+                "day": f"Day {i+1}",
+                "price": round(price, 2)
+            })
+    
     return {
-        "trending_stocks": [
-            {"player": "Virat Kohli", "price": 1850.75, "change": "+2.5%", "trend": "up"},
-            {"player": "Babar Azam", "price": 1720.50, "change": "-1.2%", "trend": "down"},
-            {"player": "Jasprit Bumrah", "price": 1680.25, "change": "+4.1%", "trend": "up"}
-        ],
+        "all_players": players_data,
+        "trending_stocks": players_data[:3],
+        "top_gainers": [p for p in players_data if p["change"] > 0][:5],
+        "top_losers": [p for p in players_data if p["change"] < 0][:5],
         "market_summary": {
             "total_players": 150,
-            "market_cap": "₹2.5M virtual coins",
-            "top_gainers": 12,
-            "top_losers": 8
+            "market_cap": "₹2.5B virtual coins",
+            "total_volume": sum(p["volume"] for p in players_data),
+            "active_traders": random.randint(5000, 15000)
+        }
+    }
+
+@app.get("/api/player-stocks/{player_id}")
+async def get_player_detail(player_id: str):
+    # Mock detailed player data
+    return {
+        "id": player_id,
+        "name": "Virat Kohli",
+        "current_price": 1850.75,
+        "day_change": 2.5,
+        "week_change": 8.2,
+        "month_change": 15.6,
+        "volume_today": 15420,
+        "market_cap": "278M coins",
+        "recent_performance": [
+            {"match": "vs Pakistan", "score": "89*", "impact": "+5.2%"},
+            {"match": "vs Australia", "score": "76", "impact": "+2.1%"},
+            {"match": "vs England", "score": "45", "impact": "-1.8%"}
+        ],
+        "price_predictions": {
+            "next_week": {"trend": "bullish", "confidence": 78, "predicted_price": 1920},
+            "next_month": {"trend": "bullish", "confidence": 65, "predicted_price": 2050}
         }
     }
 
 @app.post("/api/trade-player")
 async def trade_player(trade: Dict[str, Any]):
+    player_name = trade.get('player', 'Player')
+    action = trade.get('action', 'buy')
+    quantity = trade.get('quantity', 1)
+    price = trade.get('price', 1500.00)
+    
+    total_cost = quantity * price
+    
     return {
         "success": True,
-        "trade_id": f"trade_{random.randint(10000, 99999)}",
-        "message": f"Successfully {trade.get('action', 'traded')} {trade.get('quantity', 1)} shares of {trade.get('player', 'Player')}",
-        "new_balance": random.randint(5000, 25000)
+        "trade_id": f"TXN_{random.randint(100000, 999999)}",
+        "message": f"Successfully {action} {quantity} shares of {player_name}",
+        "trade_details": {
+            "player": player_name,
+            "action": action,
+            "quantity": quantity,
+            "price_per_share": price,
+            "total_amount": total_cost,
+            "timestamp": "2024-01-15T14:30:00Z"
+        },
+        "portfolio_update": {
+            "new_balance": random.randint(5000, 25000),
+            "total_portfolio_value": random.randint(50000, 150000),
+            "day_pl": random.uniform(-500, 1500)
+        }
+    }
+
+@app.get("/api/my-portfolio")
+async def get_user_portfolio():
+    return {
+        "total_value": 87500,
+        "available_balance": 15230,
+        "day_change": 4.2,
+        "total_return": 12.8,
+        "holdings": [
+            {"player": "Virat Kohli", "shares": 15, "avg_price": 1780, "current_price": 1850.75, "pl": 1061.25},
+            {"player": "Jasprit Bumrah", "shares": 20, "avg_price": 1620, "current_price": 1680.25, "pl": 1205.00},
+            {"player": "Babar Azam", "shares": 10, "avg_price": 1750, "current_price": 1720.50, "pl": -295.00}
+        ],
+        "recent_trades": [
+            {"date": "2024-01-15", "player": "Virat Kohli", "action": "buy", "shares": 5, "price": 1850.75},
+            {"date": "2024-01-14", "player": "Joe Root", "action": "sell", "shares": 8, "price": 1590.00}
+        ]
     }
 
 # 7. Historic Moments Explorer
