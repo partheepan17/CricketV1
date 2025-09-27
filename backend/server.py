@@ -248,33 +248,97 @@ async def analyze_skills(video_data: Dict[str, Any]):
 # 5. Interactive Fan Commentary
 @app.get("/api/fan-commentary/{match_id}")
 async def get_fan_commentary(match_id: str):
-    comments = [
+    sample_comments = [
         {
-            "id": "comment_1",
-            "user": "CricketFan123",
-            "text": "What a shot! Kohli is back in form! 🔥",
-            "upvotes": 234,
-            "timestamp": "2024-01-15T14:30:00Z",
-            "language": "en"
+            "id": "comment_1", "user": "CricketFan123", "avatar": "👨", 
+            "text": "What a shot! Kohli is back in form! 🔥", "upvotes": 234, "downvotes": 12,
+            "timestamp": "2024-01-15T14:30:00Z", "language": "en", "replies": 15,
+            "user_level": "Expert Commentator", "badges": ["🏆", "⭐"]
         },
         {
-            "id": "comment_2", 
-            "user": "DesiCricketer",
-            "text": "यह शॉट देखकर दिल खुश हो गया! ",
-            "upvotes": 156,
-            "timestamp": "2024-01-15T14:31:00Z", 
-            "language": "hi"
+            "id": "comment_2", "user": "DesiCricketer", "avatar": "👳‍♂️",
+            "text": "यह शॉट देखकर दिल खुश हो गया! बहुत बढ़िया! 🙌", "upvotes": 156, "downvotes": 8,
+            "timestamp": "2024-01-15T14:31:00Z", "language": "hi", "replies": 8,
+            "user_level": "Rising Star", "badges": ["🔥"]
+        },
+        {
+            "id": "comment_3", "user": "BowlingAnalyst", "avatar": "👩",
+            "text": "The line and length has been exceptional today. Economics rate under 4!", "upvotes": 89, "downvotes": 3,
+            "timestamp": "2024-01-15T14:32:00Z", "language": "en", "replies": 12,
+            "user_level": "Tactical Genius", "badges": ["📊", "🎯"]
+        },
+        {
+            "id": "comment_4", "user": "PakFanboy", "avatar": "🇵🇰",
+            "text": "Babar's innings reminds me of classic Test cricket! Patience and class 👑", "upvotes": 203, "downvotes": 45,
+            "timestamp": "2024-01-15T14:33:00Z", "language": "en", "replies": 28,
+            "user_level": "Passionate Fan", "badges": ["❤️"]
+        },
+        {
+            "id": "comment_5", "user": "SixHitter_Official", "avatar": "⚡",
+            "text": "Need more aggressive batting! This is T20, not Test match 😤", "upvotes": 67, "downvotes": 89,
+            "timestamp": "2024-01-15T14:34:00Z", "language": "en", "replies": 34,
+            "user_level": "Controversial Voice", "badges": ["💥"]
         }
     ]
-    return {"match_id": match_id, "comments": comments}
+    
+    # Add some real-time trending topics
+    trending_topics = [
+        {"topic": "#KohliClass", "mentions": 15420},
+        {"topic": "#BabarMagic", "mentions": 12340},
+        {"topic": "#BowlingMasterclass", "mentions": 8976},
+        {"topic": "#CricketFever", "mentions": 25600}
+    ]
+    
+    return {
+        "match_id": match_id, 
+        "comments": sample_comments,
+        "trending_topics": trending_topics,
+        "live_stats": {
+            "total_comments": random.randint(5000, 15000),
+            "comments_per_minute": random.randint(50, 200),
+            "top_commentators": [
+                {"user": "CricketGuru_2024", "comments_today": 45, "upvotes": 1250},
+                {"user": "BoundaryExpert", "comments_today": 38, "upvotes": 980},
+                {"user": "SpinDoctor", "comments_today": 32, "upvotes": 876}
+            ]
+        }
+    }
 
 @app.post("/api/fan-commentary")
 async def post_fan_commentary(comment: Dict[str, Any]):
-    # Save commentary logic here
+    comment_text = comment.get('text', '')
+    user = comment.get('user', 'Anonymous')
+    match_id = comment.get('match_id', 'match_1')
+    
+    # Simulate comment processing and moderation
+    sentiment_score = random.uniform(0.2, 0.9)
+    
     return {
         "success": True,
-        "comment_id": f"comment_{random.randint(1000, 9999)}",
-        "message": "Commentary posted successfully!"
+        "comment_id": f"comment_{random.randint(10000, 99999)}",
+        "message": "Commentary posted successfully!",
+        "comment_data": {
+            "user": user,
+            "text": comment_text,
+            "match_id": match_id,
+            "timestamp": "2024-01-15T14:35:00Z",
+            "sentiment_score": sentiment_score,
+            "estimated_reach": random.randint(100, 1000),
+            "status": "published"
+        }
+    }
+
+@app.post("/api/vote-comment")
+async def vote_comment(vote_data: Dict[str, Any]):
+    comment_id = vote_data.get('comment_id')
+    vote_type = vote_data.get('vote_type', 'upvote')  # upvote or downvote
+    
+    return {
+        "success": True,
+        "comment_id": comment_id,
+        "new_upvotes": random.randint(50, 300),
+        "new_downvotes": random.randint(5, 50),
+        "message": f"Comment {vote_type}d successfully!"
     }
 
 # 6. Cricket Player Stock Market
