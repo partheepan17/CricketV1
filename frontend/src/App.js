@@ -537,13 +537,6 @@ const PlayerHub = () => {
   );
 };
 
-// Import enhanced components
-import SentimentDashboard from './components/SentimentDashboard';
-import PlayerStocks from './components/PlayerStocks';
-import FanCommentary from './components/FanCommentary';
-import SkillsCoach from './components/SkillsCoach';
-import HistoryExplorer from './components/HistoryExplorer';
-
 // Main App Component
 const App = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
