@@ -545,12 +545,42 @@ const PlayerHub = () => {
   );
 };
 
-// Main App Component
-const App = () => {
+// Enhanced App Component with UX improvements
+const AppContent = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+  const cricketToasts = useCricketToasts();
+  const { showMatchUpdate, showSentimentAlert } = useNotifications();
+
+  // Initialize performance monitoring
+  useEffect(() => {
+    performanceMonitor.startMeasure('app-initialization');
+    
+    // Show welcome notification after app loads
+    setTimeout(() => {
+      cricketToasts.featureUnlocked('All 7 cricket features are now live!');
+    }, 2000);
+
+    // Simulate real-time cricket updates
+    const interval = setInterval(() => {
+      const updates = [
+        'Live match scores updated',
+        'New player performance data available',
+        'Market prices refreshed',
+        'Fresh sentiment analysis ready'
+      ];
+      const randomUpdate = updates[Math.floor(Math.random() * updates.length)];
+      if (Math.random() > 0.8) { // 20% chance every 30 seconds
+        cricketToasts.matchUpdate(randomUpdate);
+      }
+    }, 30000);
+
+    performanceMonitor.endMeasure('app-initialization');
+
+    return () => clearInterval(interval);
+  }, [cricketToasts]);
+
   return (
-    <Router>
+    <EnhancedLayout>
       <div className="app-container min-h-screen">
         <Navigation 
           currentPath={window.location.pathname} 
@@ -558,18 +588,33 @@ const App = () => {
           setMobileMenuOpen={setMobileMenuOpen}
         />
         
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/what-if" element={<WhatIfSimulator />} />
-          <Route path="/players" element={<PlayerHub />} />
-          <Route path="/sentiment" element={<SentimentDashboard />} />
-          <Route path="/coach" element={<SkillsCoach />} />
-          <Route path="/commentary" element={<FanCommentary />} />
-          <Route path="/stocks" element={<PlayerStocks />} />
-          <Route path="/history" element={<HistoryExplorer />} />
-        </Routes>
+        <ErrorBoundary>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/what-if" element={<WhatIfSimulator />} />
+            <Route path="/players" element={<PlayerHub />} />
+            <Route path="/sentiment" element={<SentimentDashboard />} />
+            <Route path="/coach" element={<SkillsCoach />} />
+            <Route path="/commentary" element={<FanCommentary />} />
+            <Route path="/stocks" element={<PlayerStocks />} />
+            <Route path="/history" element={<HistoryExplorer />} />
+          </Routes>
+        </ErrorBoundary>
       </div>
-    </Router>
+    </EnhancedLayout>
+  );
+};
+
+// Main App Component with Providers
+const App = () => {
+  return (
+    <ErrorBoundary>
+      <ToastProvider>
+        <Router>
+          <AppContent />
+        </Router>
+      </ToastProvider>
+    </ErrorBoundary>
   );
 };
 
