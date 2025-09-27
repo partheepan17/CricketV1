@@ -530,106 +530,12 @@ const PlayerHub = () => {
   );
 };
 
-// Simple placeholder components for other features
-const SentimentDashboard = () => (
-  <div className="pt-20 pb-8 px-4">
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold text-white mb-8 text-center fade-in">
-        Live Fan Sentiment Dashboard
-      </h1>
-      <div className="feature-card rounded-xl p-8 text-center">
-        <Heart className="w-16 h-16 text-red-500 mx-auto mb-4" />
-        <h2 className="text-2xl font-semibold mb-4">Real-time Fan Emotions</h2>
-        <p className="text-gray-600 mb-6">
-          Track live fan sentiment during matches across social media platforms.
-        </p>
-        <div className="bg-gradient-to-r from-pink-500 to-red-500 text-white py-3 px-6 rounded-lg inline-block">
-          Coming Soon - Live Sentiment Analysis
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const SkillsCoach = () => (
-  <div className="pt-20 pb-8 px-4">
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold text-white mb-8 text-center fade-in">
-        AI Skills Coach
-      </h1>
-      <div className="feature-card rounded-xl p-8 text-center">
-        <Trophy className="w-16 h-16 text-yellow-500 mx-auto mb-4" />
-        <h2 className="text-2xl font-semibold mb-4">Improve Your Cricket Skills</h2>
-        <p className="text-gray-600 mb-6">
-          Upload practice videos and get AI-powered feedback on your technique.
-        </p>
-        <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white py-3 px-6 rounded-lg inline-block">
-          Coming Soon - Video Analysis
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const Commentary = () => (
-  <div className="pt-20 pb-8 px-4">
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold text-white mb-8 text-center fade-in">
-        Interactive Fan Commentary
-      </h1>
-      <div className="feature-card rounded-xl p-8 text-center">
-        <MessageCircle className="w-16 h-16 text-blue-500 mx-auto mb-4" />
-        <h2 className="text-2xl font-semibold mb-4">Become a Commentator</h2>
-        <p className="text-gray-600 mb-6">
-          Share your thoughts and build a following with your commentary skills.
-        </p>
-        <div className="bg-gradient-to-r from-blue-500 to-purple-500 text-white py-3 px-6 rounded-lg inline-block">
-          Coming Soon - Fan Commentary Platform
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const PlayerStocks = () => (
-  <div className="pt-20 pb-8 px-4">
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold text-white mb-8 text-center fade-in">
-        Cricket Player Stock Market
-      </h1>
-      <div className="feature-card rounded-xl p-8 text-center">
-        <DollarSign className="w-16 h-16 text-green-500 mx-auto mb-4" />
-        <h2 className="text-2xl font-semibold mb-4">Trade Players Like Stocks</h2>
-        <p className="text-gray-600 mb-6">
-          Buy and sell cricket players based on their performance using virtual coins.
-        </p>
-        <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white py-3 px-6 rounded-lg inline-block">
-          Coming Soon - Virtual Trading Platform
-        </div>
-      </div>
-    </div>
-  </div>
-);
-
-const HistoryExplorer = () => (
-  <div className="pt-20 pb-8 px-4">
-    <div className="max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold text-white mb-8 text-center fade-in">
-        Historic Moments Explorer
-      </h1>
-      <div className="feature-card rounded-xl p-8 text-center">
-        <Search className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-        <h2 className="text-2xl font-semibold mb-4">Explore Cricket History</h2>
-        <p className="text-gray-600 mb-6">
-          Search through cricket's greatest moments with AI-powered natural language queries.
-        </p>
-        <div className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white py-3 px-6 rounded-lg inline-block">
-          Coming Soon - Smart History Search
-        </div>
-      </div>
-    </div>
-  </div>
-);
+// Import enhanced components
+import SentimentDashboard from './components/SentimentDashboard';
+import PlayerStocks from './components/PlayerStocks';
+import FanCommentary from './components/FanCommentary';
+import SkillsCoach from './components/SkillsCoach';
+import HistoryExplorer from './components/HistoryExplorer';
 
 // Main App Component
 const App = () => {
