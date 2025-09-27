@@ -28,6 +28,14 @@ import FanCommentary from './components/FanCommentary';
 import SkillsCoach from './components/SkillsCoach';
 import HistoryExplorer from './components/HistoryExplorer';
 
+// Import UX enhancements
+import ErrorBoundary from './components/ErrorBoundary';
+import EnhancedLayout from './components/EnhancedLayout';
+import { ToastProvider, useCricketToasts } from './components/ToastNotification';
+import performanceMonitor from './utils/performance';
+import useRealTimeUpdates from './hooks/useRealTimeUpdates';
+import useNotifications from './hooks/useNotifications';
+
 // API Base URL
 const API_BASE = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
