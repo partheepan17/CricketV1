@@ -15,7 +15,7 @@ import {
   Search,
   Menu,
   X,
-  Cricket,
+  Zap,
   Users,
   Activity,
   Star
