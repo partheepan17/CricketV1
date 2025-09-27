@@ -450,27 +450,132 @@ async def get_user_portfolio():
 # 7. Historic Moments Explorer
 @app.get("/api/search-history")
 async def search_cricket_history(query: str = "Dhoni sixes"):
-    historic_moments = [
+    # Enhanced historic moments database
+    all_moments = [
         {
-            "id": "moment_1",
-            "title": "MS Dhoni's 2011 World Cup Winning Six",
-            "description": "The captain finishes off in style! India wins the World Cup after 28 years",
-            "date": "2011-04-02",
-            "venue": "Wankhede Stadium, Mumbai",
-            "tags": ["World Cup", "Final", "Dhoni", "Six"],
-            "relevance_score": 98
+            "id": "moment_1", "title": "MS Dhoni's 2011 World Cup Winning Six",
+            "description": "The captain finishes off in style! India wins the World Cup after 28 years with a massive six over long-on",
+            "date": "2011-04-02", "venue": "Wankhede Stadium, Mumbai",
+            "teams": ["India", "Sri Lanka"], "match_type": "World Cup Final",
+            "tags": ["World Cup", "Final", "Dhoni", "Six", "Winning Shot"],
+            "relevance_score": 98, "video_duration": "2:45",
+            "key_stats": {"runs": 91, "balls": 79, "sixes": 2, "fours": 8},
+            "commentary": "Dhoni finishes off in style! India lift the World Cup after 28 years!"
         },
         {
-            "id": "moment_2",
-            "title": "Dhoni's Helicopter Shot Collection",
-            "description": "Compilation of MS Dhoni's signature helicopter shots",
-            "date": "2007-2019", 
-            "venue": "Various",
-            "tags": ["Dhoni", "Helicopter Shot", "Signature"],
-            "relevance_score": 94
+            "id": "moment_2", "title": "Kapil Dev's 1983 World Cup Catch",
+            "description": "Running backwards, Kapil takes the catch of a lifetime to dismiss Viv Richards",
+            "date": "1983-06-25", "venue": "Lord's, London",
+            "teams": ["India", "West Indies"], "match_type": "World Cup Final",
+            "tags": ["World Cup", "Catch", "Kapil Dev", "Viv Richards", "Historic"],
+            "relevance_score": 96, "video_duration": "1:30",
+            "key_stats": {"distance_covered": "20 yards", "speed": "high", "difficulty": "10/10"},
+            "commentary": "Kapil Dev takes the catch! What a moment in cricket history!"
+        },
+        {
+            "id": "moment_3", "title": "Sachin's Desert Storm Innings",
+            "description": "Sachin's magical 143 against Australia in Sharjah during sandstorm",
+            "date": "1998-04-22", "venue": "Sharjah Cricket Stadium",
+            "teams": ["India", "Australia"], "match_type": "Coca-Cola Cup",
+            "tags": ["Sachin", "Desert Storm", "143", "Sharjah", "Masterclass"],
+            "relevance_score": 95, "video_duration": "8:15",
+            "key_stats": {"runs": 143, "balls": 131, "sixes": 5, "fours": 9},
+            "commentary": "Sachin is playing like a man possessed in this sandstorm!"
+        },
+        {
+            "id": "moment_4", "title": "Dhoni's Helicopter Shot Compilation",
+            "description": "MS Dhoni's signature helicopter shots throughout his career",
+            "date": "2007-2019", "venue": "Various",
+            "teams": ["India"], "match_type": "Various",
+            "tags": ["Dhoni", "Helicopter Shot", "Signature", "Innovation"],
+            "relevance_score": 94, "video_duration": "5:20",
+            "key_stats": {"total_shots": 156, "success_rate": "87%", "avg_distance": "85m"},
+            "commentary": "The helicopter shot - Dhoni's gift to cricket!"
+        },
+        {
+            "id": "moment_5", "title": "Kohli's 183 vs Pakistan",
+            "description": "Virat Kohli's highest ODI score in a chase against Pakistan in Asia Cup",
+            "date": "2012-03-18", "venue": "Sher-e-Bangla Stadium, Dhaka",
+            "teams": ["India", "Pakistan"], "match_type": "Asia Cup",
+            "tags": ["Kohli", "183", "Pakistan", "Chase", "Asia Cup"],
+            "relevance_score": 92, "video_duration": "12:30",
+            "key_stats": {"runs": 183, "balls": 148, "sixes": 1, "fours": 26},
+            "commentary": "Kohli is in the form of his life! What a knock this is!"
         }
     ]
-    return {"query": query, "results": historic_moments}
+    
+    # Simple search algorithm (in real app, would use AI/ML)
+    query_lower = query.lower()
+    filtered_moments = []
+    
+    for moment in all_moments:
+        score = 0
+        # Check title
+        if any(word in moment["title"].lower() for word in query_lower.split()):
+            score += 40
+        # Check tags
+        if any(word in " ".join(moment["tags"]).lower() for word in query_lower.split()):
+            score += 30
+        # Check description
+        if any(word in moment["description"].lower() for word in query_lower.split()):
+            score += 20
+        # Check teams
+        if any(word in " ".join(moment["teams"]).lower() for word in query_lower.split()):
+            score += 10
+            
+        if score > 0:
+            moment_copy = moment.copy()
+            moment_copy["search_relevance"] = score
+            filtered_moments.append(moment_copy)
+    
+    # Sort by relevance
+    filtered_moments.sort(key=lambda x: x["search_relevance"], reverse=True)
+    
+    return {
+        "query": query,
+        "results": filtered_moments[:10],
+        "total_found": len(filtered_moments),
+        "search_suggestions": [
+            "Dhoni winning sixes",
+            "Sachin centuries", 
+            "Kapil Dev catches",
+            "Kohli chase masterclass",
+            "World Cup finals"
+        ],
+        "popular_searches": [
+            {"term": "MS Dhoni helicopter shot", "count": 15420},
+            {"term": "Sachin 200", "count": 12340}, 
+            {"term": "Kapil Dev catch 1983", "count": 9876},
+            {"term": "Kohli 183 vs Pakistan", "count": 8765}
+        ]
+    }
+
+@app.get("/api/moment/{moment_id}")
+async def get_moment_details(moment_id: str):
+    # Detailed moment information
+    return {
+        "id": moment_id,
+        "title": "MS Dhoni's 2011 World Cup Winning Six",
+        "full_description": "With India needing 4 runs to win their second World Cup, MS Dhoni stepped up to face Nuwan Kulasekara. The entire nation held its breath as Dhoni swung his bat, sending the ball sailing over long-on for a maximum. The roar at Wankhede Stadium was deafening as India lifted the World Cup after 28 years.",
+        "detailed_stats": {
+            "match_situation": "India needed 4 runs off 11 balls",
+            "bowler": "Nuwan Kulasekara",
+            "shot_type": "Lofted drive over long-on",
+            "distance": "102 meters",
+            "ball_speed": "78 mph",
+            "impact": "Match-winning shot"
+        },
+        "related_moments": [
+            {"id": "moment_2", "title": "Kapil's Catch 1983"},
+            {"id": "moment_3", "title": "Sachin's Desert Storm"}
+        ],
+        "trivia": [
+            "This was Dhoni's second six of the innings",
+            "India hadn't won a World Cup since 1983",
+            "The shot was hit at 11:09 PM local time",
+            "It was Dhoni's 16th six in the tournament"
+        ]
+    }
 
 # Additional utility endpoints
 @app.get("/api/live-matches")
