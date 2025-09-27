@@ -116,25 +116,35 @@ const Navigation = ({ currentPath, mobileMenuOpen, setMobileMenuOpen }) => {
   );
 };
 
-// Home Page Component
+// Enhanced Home Page Component
 const HomePage = () => {
   const [liveMatches, setLiveMatches] = useState([]);
   const [loading, setLoading] = useState(true);
+  const cricketToasts = useCricketToasts();
+
+  // Use real-time updates for live matches
+  const { data: matchData, isConnected } = useRealTimeUpdates(`${API_BASE}/api/live-matches`, 15000);
 
   useEffect(() => {
-    fetchLiveMatches();
-  }, []);
-
-  const fetchLiveMatches = async () => {
-    try {
-      const response = await axios.get(`${API_BASE}/api/live-matches`);
-      setLiveMatches(response.data.matches);
-    } catch (error) {
-      console.error('Error fetching live matches:', error);
-    } finally {
+    if (matchData) {
+      setLiveMatches(matchData.matches);
       setLoading(false);
+      
+      // Show connection status
+      if (isConnected && loading) {
+        cricketToasts.connectionRestored();
+      }
     }
-  };
+  }, [matchData, isConnected, loading, cricketToasts]);
+
+  useEffect(() => {
+    // Start performance measurement
+    performanceMonitor.startMeasure('homepage-load');
+    
+    return () => {
+      performanceMonitor.endMeasure('homepage-load');
+    };
+  }, []);
 
   const features = [
     {
