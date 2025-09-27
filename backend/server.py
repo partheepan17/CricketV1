@@ -228,21 +228,127 @@ async def get_live_sentiment(match_id: str):
 # 4. Skills Progression Tracker
 @app.post("/api/analyze-skills")
 async def analyze_skills(video_data: Dict[str, Any]):
-    # Mock AI analysis
+    skill_type = video_data.get('skill_type', 'batting')
+    
+    if skill_type == 'batting':
+        analysis = {
+            "overall_score": random.randint(65, 90),
+            "areas_analyzed": {
+                "batting_stance": {
+                    "score": random.randint(70, 95), 
+                    "feedback": "Good balance and head position. Keep your elbow up for better shot selection.",
+                    "improvement": "+5 points from last session"
+                },
+                "footwork": {
+                    "score": random.randint(60, 85), 
+                    "feedback": "Move your feet earlier to get to the pitch of the ball. Practice ladder drills.",
+                    "improvement": "+3 points from last session"
+                },
+                "timing": {
+                    "score": random.randint(75, 90), 
+                    "feedback": "Excellent timing on front foot drives. Work on back foot timing.",
+                    "improvement": "+7 points from last session"
+                },
+                "shot_selection": {
+                    "score": random.randint(60, 80),
+                    "feedback": "Good decision making on most deliveries. Avoid risky shots early in innings.",
+                    "improvement": "+2 points from last session"
+                }
+            },
+            "comparison_with_pro": {
+                "player": "Virat Kohli",
+                "similarity": 85,
+                "strongest_match": "Front foot drives and balance",
+                "key_differences": "Kohli's initial movement is quicker"
+            },
+            "improvement_tips": [
+                "Practice shadow batting for 15 minutes daily",
+                "Work on front foot drives against spin", 
+                "Improve running between wickets with partner drills",
+                "Focus on leaving balls outside off stump"
+            ],
+            "drills_recommended": [
+                {"name": "Wall Ball Practice", "duration": "20 mins", "focus": "Hand-eye coordination"},
+                {"name": "Cone Placement Drill", "duration": "15 mins", "focus": "Footwork"},
+                {"name": "Throw Down Sessions", "duration": "30 mins", "focus": "Timing"}
+            ]
+        }
+    else:  # bowling
+        analysis = {
+            "overall_score": random.randint(60, 85),
+            "areas_analyzed": {
+                "bowling_action": {
+                    "score": random.randint(65, 90),
+                    "feedback": "Smooth action with good rhythm. Keep your head steady through delivery.",
+                    "improvement": "+4 points from last session"
+                },
+                "line_and_length": {
+                    "score": random.randint(55, 80),
+                    "feedback": "Good line control. Work on varying your length more effectively.",
+                    "improvement": "+6 points from last session"
+                },
+                "pace_variation": {
+                    "score": random.randint(50, 75),
+                    "feedback": "Try to vary your pace more. Practice slower balls and yorkers.",
+                    "improvement": "+2 points from last session"
+                }
+            },
+            "comparison_with_pro": {
+                "player": "Jasprit Bumrah",
+                "similarity": 72,
+                "strongest_match": "Unusual action and accuracy",
+                "key_differences": "Bumrah's wrist position at release"
+            },
+            "improvement_tips": [
+                "Practice target bowling for accuracy",
+                "Work on slower ball variations",
+                "Strengthen core for better stability",
+                "Study video analysis of your action"
+            ]
+        }
+    
+    # Add progress tracking
+    analysis["progress_badges"] = []
+    if analysis["overall_score"] > 80:
+        analysis["progress_badges"].append("Skilled Player")
+    if analysis["areas_analyzed"][list(analysis["areas_analyzed"].keys())[0]]["score"] > 85:
+        analysis["progress_badges"].append("Technical Excellence")
+    
+    analysis["session_summary"] = {
+        "date": "2024-01-15",
+        "duration": "45 minutes",
+        "improvement_rate": "+5.2% overall",
+        "next_session_focus": "Footwork and shot selection"
+    }
+    
+    return analysis
+
+@app.get("/api/my-progress")
+async def get_user_progress():
     return {
-        "overall_score": random.randint(65, 90),
-        "areas_analyzed": {
-            "batting_stance": {"score": random.randint(70, 95), "feedback": "Good balance, keep elbow up"},
-            "footwork": {"score": random.randint(60, 85), "feedback": "Move feet earlier to the pitch"},
-            "timing": {"score": random.randint(75, 90), "feedback": "Excellent timing on drives"}
+        "user_stats": {
+            "total_sessions": 24,
+            "current_level": "Intermediate",
+            "overall_improvement": 23.5,
+            "skill_points": 1250,
+            "rank": "Club Level Batsman"
         },
-        "comparison_with_pro": "Your stance is 85% similar to Virat Kohli's technique",
-        "improvement_tips": [
-            "Practice more front foot drives",
-            "Work on back foot shots", 
-            "Improve running between wickets"
+        "progress_timeline": [
+            {"date": "2024-01-01", "overall_score": 65, "focus": "Basic Stance"},
+            {"date": "2024-01-08", "overall_score": 68, "focus": "Footwork"},
+            {"date": "2024-01-15", "overall_score": 73, "focus": "Shot Selection"},
+            {"date": "2024-01-22", "overall_score": 76, "focus": "Timing"}
         ],
-        "progress_badges": ["Consistent Player", "Power Hitter"]
+        "achievements": [
+            {"badge": "First Century", "date": "2024-01-10", "description": "Scored first practice century"},
+            {"badge": "Consistent Performer", "date": "2024-01-18", "description": "5 sessions with 75+ scores"},
+            {"badge": "Technical Improver", "date": "2024-01-20", "description": "20% improvement in stance"}
+        ],
+        "upcoming_goals": [
+            {"goal": "Reach Advanced Level", "progress": 65, "target_date": "2024-02-15"},
+            {"goal": "Perfect Cover Drive", "progress": 78, "target_date": "2024-02-01"},
+            {"goal": "Bowl Consistent Line", "progress": 45, "target_date": "2024-02-20"}
+        ]
     }
 
 # 5. Interactive Fan Commentary
