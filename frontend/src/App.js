@@ -21,6 +21,13 @@ import {
   Star
 } from 'lucide-react';
 
+// Import enhanced components
+import SentimentDashboard from './components/SentimentDashboard';
+import PlayerStocks from './components/PlayerStocks';
+import FanCommentary from './components/FanCommentary';
+import SkillsCoach from './components/SkillsCoach';
+import HistoryExplorer from './components/HistoryExplorer';
+
 // API Base URL
 const API_BASE = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
 
