@@ -166,7 +166,16 @@ async def get_underrated_players():
 # 3. Live Fan Sentiment Dashboard  
 @app.get("/api/live-sentiment/{match_id}")
 async def get_live_sentiment(match_id: str):
-    # Simulate real-time sentiment
+    # Simulate real-time sentiment with time series data
+    sentiment_timeline = []
+    for i in range(10):
+        sentiment_timeline.append({
+            "time": f"{14 + i}:00",
+            "positive": random.uniform(0.4, 0.8),
+            "negative": random.uniform(0.1, 0.4),
+            "neutral": random.uniform(0.1, 0.3)
+        })
+    
     return {
         "match_id": match_id,
         "overall_sentiment": {
@@ -174,19 +183,46 @@ async def get_live_sentiment(match_id: str):
             "negative": random.uniform(0.1, 0.4), 
             "neutral": random.uniform(0.1, 0.3)
         },
-        "trending_emotions": ["excited", "nervous", "hopeful"],
+        "sentiment_timeline": sentiment_timeline,
+        "trending_emotions": [
+            {"emotion": "excited", "percentage": random.randint(25, 45)},
+            {"emotion": "nervous", "percentage": random.randint(20, 35)},
+            {"emotion": "hopeful", "percentage": random.randint(15, 30)},
+            {"emotion": "frustrated", "percentage": random.randint(10, 20)}
+        ],
         "fan_activity": {
             "total_mentions": random.randint(15000, 50000),
             "tweets_per_minute": random.randint(800, 2500),
-            "top_hashtags": ["#CricketFever", "#MatchDay", "#Cricket"]
+            "posts_per_minute": random.randint(200, 800),
+            "top_hashtags": [
+                {"tag": "#CricketFever", "count": random.randint(5000, 15000)},
+                {"tag": "#MatchDay", "count": random.randint(3000, 12000)},
+                {"tag": "#Cricket", "count": random.randint(2000, 10000)},
+                {"tag": "#IndVsPak", "count": random.randint(8000, 20000)}
+            ]
         },
         "geo_buzz": {
-            "most_active_city": random.choice(["Mumbai", "Delhi", "Bangalore", "Karachi"]),
+            "most_active_city": random.choice(["Mumbai", "Delhi", "Bangalore", "Karachi", "Lahore", "Chennai"]),
             "country_sentiment": {
                 "India": random.uniform(0.6, 0.9),
-                "Pakistan": random.uniform(0.5, 0.8)
-            }
-        }
+                "Pakistan": random.uniform(0.5, 0.8),
+                "Australia": random.uniform(0.4, 0.7),
+                "England": random.uniform(0.3, 0.6)
+            },
+            "city_activity": [
+                {"city": "Mumbai", "mentions": random.randint(8000, 15000)},
+                {"city": "Delhi", "mentions": random.randint(6000, 12000)},
+                {"city": "Bangalore", "mentions": random.randint(5000, 10000)},
+                {"city": "Karachi", "mentions": random.randint(4000, 9000)},
+                {"city": "Lahore", "mentions": random.randint(3000, 8000)}
+            ]
+        },
+        "live_comments": [
+            {"user": "CricketFan_2024", "text": "What a fantastic shot! 🔥", "sentiment": "positive", "timestamp": "2 mins ago"},
+            {"user": "SpinMaster", "text": "This bowling is absolutely brilliant!", "sentiment": "positive", "timestamp": "3 mins ago"},
+            {"user": "SixHitter", "text": "Come on! Need more aggression", "sentiment": "neutral", "timestamp": "5 mins ago"},
+            {"user": "CricketAnalyst", "text": "Strategic mistake by the captain", "sentiment": "negative", "timestamp": "7 mins ago"}
+        ]
     }
 
 # 4. Skills Progression Tracker
